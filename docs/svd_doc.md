@@ -148,3 +148,16 @@ This **Low-Rank Approximation** reduces the amount of information stored while p
 * **Feature Extraction:** Identifying key patterns in text (Latent Semantic Analysis) and images.
 
 > **Note:** Because singular values represent the energy or strength of each component, keeping the top $k$ singular values guarantees the optimal rank-$k$ approximation with the lowest possible reconstruction error (measured by the Frobenius norm).
+
+## Using the project implementation
+
+`models/svd_model.py` applies NumPy's SVD to a two-dimensional input matrix and
+keeps the top `n_components` singular vectors. Prepare and standardize the
+feature matrix before fitting; do not include the `quality` label as a feature.
+
+- `fit_transform(X)` returns the data projected into the reduced dimensions.
+- `evaluation_variance_explained()` returns the variance ratio for each retained
+  component, with the total variance calculated from all singular values.
+- `inverse_transform(X_reduced)` maps reduced coordinates back to the original
+  feature space. `reconstruct(X)` performs projection and reconstruction in one
+  call, giving a rank-k approximation of the input.

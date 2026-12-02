@@ -19,10 +19,6 @@ A Python project for exploring wine-quality data and applying dimensionality red
 
 Open a terminal in the project directory:
 
-```bash
-cd /home/jbajady/Desktop/spectral-learning
-```
-
 Create and activate a virtual environment:
 
 ```bash
