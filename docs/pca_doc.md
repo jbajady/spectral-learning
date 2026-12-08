@@ -103,33 +103,19 @@ if __name__ == "__main__":
     print("PCA Result:")
     print(pca_model(data, k_eigenvectors))
 ```
-### PCA using scikit-learn 
-  ```
-    from sklearn.decomposition import PCA
-    from sklearn.preprocessing import StandardScaler
-    from sklearn.datasets import load_iris
-    import matplotlib.pyplot as plt
+### Using PCA in This Project
 
+This project implements PCA itself using NumPy covariance calculations and `numpy.linalg.eig`. The scikit-learn PCA and preprocessing implementations are intentionally not used.
 
-    iris = load_iris()
-    X = iris.data
-    y = iris.target
+From the project entry point:
 
-    scaler=StandardScaler()
-    X_std = scaler.fit_transform(X)
+```python
+from models.pca_model import PCA
 
-    pca = PCA(n_components=2)
-    X_pca_sklearn = pca.fit_transform(X_std)
-    print(y)
-
-    plt.figure(figsize=(8, 6))
-    scatter = plt.scatter(X_pca_sklearn[:, 0], X_pca_sklearn[:, 1], c=y, cmap='viridis')
-    plt.colorbar(scatter)
-    plt.xlabel('First Principal Component')
-    plt.ylabel('Second Principal Component')
-    plt.title('PCA of Iris Dataset (scikit-learn)')
-    plt.show()
-  ```
+pca = PCA(n_components=3)
+reduced_data = pca.fit_transform(standardized_data)
+variance_ratios = pca.evaluation_variance_explained()
+```
 
  ### Advantages:
    - Reduces dimensionality of the data
